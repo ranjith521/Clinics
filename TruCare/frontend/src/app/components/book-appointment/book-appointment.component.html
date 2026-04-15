@@ -1,0 +1,63 @@
+<div class="book-appointment-container">
+  <div class="container">
+    <h1 class="page-title">Book Appointment</h1>
+
+    <div *ngIf="doctor" class="content">
+      <mat-card class="doctor-info">
+        <mat-card-header>
+          <mat-card-title>{{ doctor.name }}</mat-card-title>
+          <mat-card-subtitle>{{ doctor.specialization }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p><mat-icon>work_history</mat-icon> {{ doctor.experience }} years experience</p>
+          <p><mat-icon>currency_rupee</mat-icon> ₹{{ doctor.consultation_fee }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="appointment-form-card">
+        <mat-card-header>
+          <mat-card-title>Select Date & Time</mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+            <mat-form-field class="full-width">
+              <mat-label>Appointment Date</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="appointment_date"
+                     [min]="minDate" required>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="appointmentForm.get('appointment_date')?.hasError('required')">
+                Date is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="full-width">
+              <mat-label>Appointment Time</mat-label>
+              <input matInput type="time" formControlName="appointment_time" required>
+              <mat-icon matPrefix>access_time</mat-icon>
+              <mat-error *ngIf="appointmentForm.get('appointment_time')?.hasError('required')">
+                Time is required
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="full-width">
+              <mat-label>Symptoms (Optional)</mat-label>
+              <textarea matInput formControlName="symptoms" rows="4" 
+                        placeholder="Describe your symptoms..."></textarea>
+            </mat-form-field>
+
+            <div class="actions">
+              <button mat-button type="button" routerLink="/doctors">Cancel</button>
+              <button mat-raised-button color="primary" type="submit" 
+                      [disabled]="!appointmentForm.valid || isLoading">
+                <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                <span *ngIf="!isLoading">Book Appointment</span>
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

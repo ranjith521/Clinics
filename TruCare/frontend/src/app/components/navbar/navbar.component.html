@@ -1,0 +1,35 @@
+<mat-toolbar color="primary">
+  <span class="logo" routerLink="/">
+    <mat-icon>local_hospital</mat-icon>
+    TruCare Clinics
+  </span>
+  <span class="spacer"></span>
+  
+  <button mat-button routerLink="/">Home</button>
+  <button mat-button routerLink="/doctors">Doctors</button>
+  
+  <ng-container *ngIf="currentUser; else notLoggedIn">
+    <button mat-button routerLink="/dashboard">Dashboard</button>
+    <button mat-button *ngIf="isAdmin" routerLink="/admin">Admin Panel</button>
+    
+    <button mat-button [matMenuTriggerFor]="menu">
+      <mat-icon>account_circle</mat-icon>
+      {{ currentUser.name }}
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item disabled>
+        <mat-icon>email</mat-icon>
+        <span>{{ currentUser.email }}</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+  
+  <ng-template #notLoggedIn>
+    <button mat-button routerLink="/login">Login</button>
+    <button mat-raised-button color="accent" routerLink="/register">Register</button>
+  </ng-template>
+</mat-toolbar>

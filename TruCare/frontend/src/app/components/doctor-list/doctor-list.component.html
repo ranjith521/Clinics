@@ -1,0 +1,75 @@
+<div class="doctor-list-container">
+  <div class="container">
+    <h1 class="page-title">Our Doctors</h1>
+
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner></mat-spinner>
+    </div>
+
+    <div *ngIf="!isLoading && doctors.length === 0" class="no-doctors">
+      <mat-icon>local_hospital</mat-icon>
+      <p>No doctors available at the moment</p>
+    </div>
+
+    <div *ngIf="!isLoading && doctors.length > 0" class="card-container">
+      <mat-card *ngFor="let doctor of doctors" class="doctor-card">
+        <img mat-card-image [src]="getImageUrl(doctor.image_url)" 
+             [alt]="doctor.name">
+        
+        <mat-card-header>
+          <mat-card-title>{{ doctor.name }}</mat-card-title>
+          <mat-card-subtitle>{{ doctor.specialization }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p><mat-icon>school</mat-icon> {{ doctor.qualification || 'N/A' }}</p>
+          <p><mat-icon>work_history</mat-icon> {{ doctor.experience }} years experience</p>
+          <p><mat-icon>phone</mat-icon> {{ doctor.phone || 'N/A' }}</p>
+          <p><mat-icon>email</mat-icon> {{ doctor.email || 'N/A' }}</p>
+          <p class="fee"><mat-icon>currency_rupee</mat-icon> ₹{{ doctor.consultation_fee }} consultation fee</p>
+          
+          <mat-chip-set *ngIf="doctor.availability">
+            <mat-chip>{{ doctor.availability }}</mat-chip>
+          </mat-chip-set>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="bookAppointment(doctor.id)">
+            <mat-icon>event</mat-icon>
+            Book Appointment
+          </button>
+          <button mat-raised-button color="accent" (click)="viewAwards(doctor)">
+            <mat-icon>emoji_events</mat-icon>
+            Awards
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<!-- Awards Dialog Template -->
+<ng-template #awardsDialog let-data>
+  <h2 mat-dialog-title>
+    <mat-icon class="awards-icon">emoji_events</mat-icon>
+    Awards & Recognitions - {{ data.doctor.name }}
+  </h2>
+  <mat-dialog-content class="awards-dialog-content">
+    <div class="award-item">
+      <img [src]="getImageUrl('Images/Awards/award1.png')" alt="Award Certificate" class="award-image" />
+      <div class="award-details">
+        <h3>2023 Times Health Ikons Award</h3>
+        <p class="award-subtitle">Certificate of Appreciation</p>
+        <div class="award-info">
+          <p><strong>Presented By:</strong> The Times of India</p>
+          <p><strong>Presented To:</strong> Dr. Sureddi</p>
+          <p><strong>Recognition For:</strong> Clinical excellence and significant contributions to gastroenterology and hepatology</p>
+          <p><strong>Ceremony Presenter:</strong> Mohammed Mahmood Ali, former Home Minister and Deputy Chief Minister of Telangana</p>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-raised-button mat-dialog-close color="primary">Close</button>
+  </mat-dialog-actions>
+</ng-template>

@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: trucare_db
+    environment:
+      POSTGRES_USER: trucare
+      POSTGRES_PASSWORD: trucare123
+      POSTGRES_DB: trucare_clinics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - trucare_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trucare"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: trucare_backend
+    environment:
+      DATABASE_URL: postgresql://trucare:trucare123@db:5432/trucare_clinics
+      SECRET_KEY: your-secret-key-change-in-production
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - backend_uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - trucare_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Angular Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: trucare_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - trucare_network
+
+volumes:
+  postgres_data:
+  backend_uploads:
+
+networks:
+  trucare_network:
+    driver: bridge

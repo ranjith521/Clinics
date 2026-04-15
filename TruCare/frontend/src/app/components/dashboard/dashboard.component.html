@@ -1,0 +1,125 @@
+<div class="dashboard-container">
+  <div class="container">
+    <h1 class="page-title">My Dashboard</h1>
+
+    <mat-tab-group>
+      <!-- Appointments Tab -->
+      <mat-tab label="My Appointments">
+        <div class="tab-content">
+          <div class="section-header">
+            <h2>Appointments</h2>
+            <button mat-raised-button color="primary" routerLink="/doctors">
+              <mat-icon>add</mat-icon>
+              Book New Appointment
+            </button>
+          </div>
+
+          <div *ngIf="isLoadingAppointments" class="loading-container">
+            <mat-spinner></mat-spinner>
+          </div>
+
+          <div *ngIf="!isLoadingAppointments && appointments.length === 0" class="no-data">
+            <mat-icon>event_busy</mat-icon>
+            <p>No appointments found</p>
+            <button mat-raised-button color="primary" routerLink="/doctors">
+              Book Your First Appointment
+            </button>
+          </div>
+
+          <mat-card *ngIf="!isLoadingAppointments && appointments.length > 0">
+            <table mat-table [dataSource]="dataSource" class="full-width">
+              <ng-container matColumnDef="doctor">
+                <th mat-header-cell *matHeaderCellDef>Doctor</th>
+                <td mat-cell *matCellDef="let appointment">
+                  <strong>{{ appointment.doctor.name }}</strong><br>
+                  <small>{{ appointment.doctor.specialization }}</small>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="date">
+                <th mat-header-cell *matHeaderCellDef>Date & Time</th>
+                <td mat-cell *matCellDef="let appointment">
+                  {{ appointment.appointment_date | date: 'medium' }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let appointment">
+                  <mat-chip [color]="getStatusColor(appointment.status)">
+                    {{ appointment.status }}
+                  </mat-chip>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let appointment">
+                  <button mat-icon-button color="warn" 
+                          (click)="cancelAppointment(appointment.id)"
+                          [disabled]="appointment.status !== 'booked'">
+                    <mat-icon>cancel</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Medical Records Tab -->
+      <mat-tab label="Medical Records">
+        <div class="tab-content">
+          <div class="section-header">
+            <h2>Medical Records</h2>
+            <button mat-raised-button color="primary" (click)="fileInput.click()">
+              <mat-icon>upload_file</mat-icon>
+              Upload Record
+            </button>
+            <input #fileInput type="file" (change)="onFileSelected($event)" style="display: none">
+          </div>
+
+          <div *ngIf="isLoadingRecords" class="loading-container">
+            <mat-spinner></mat-spinner>
+          </div>
+
+          <div *ngIf="!isLoadingRecords && medicalRecords.length === 0" class="no-data">
+            <mat-icon>folder_open</mat-icon>
+            <p>No medical records found</p>
+          </div>
+
+          <mat-card *ngIf="!isLoadingRecords && medicalRecords.length > 0">
+            <table mat-table [dataSource]="recordsDataSource" class="full-width">
+              <ng-container matColumnDef="file_name">
+                <th mat-header-cell *matHeaderCellDef>File Name</th>
+                <td mat-cell *matCellDef="let record">{{ record.file_name }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="uploaded_at">
+                <th mat-header-cell *matHeaderCellDef>Uploaded On</th>
+                <td mat-cell *matCellDef="let record">
+                  {{ record.uploaded_at | date: 'medium' }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let record">
+                  <button mat-icon-button color="primary" (click)="downloadRecord(record.id)">
+                    <mat-icon>download</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="recordColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: recordColumns;"></tr>
+            </table>
+          </mat-card>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

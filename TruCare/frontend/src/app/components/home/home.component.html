@@ -1,0 +1,105 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-wrapper">
+        <div class="hero-content">
+          <h1>{{ clinicName }}</h1>
+          <p class="subtitle">Your Trusted Healthcare Partner</p>
+          <div class="info">
+            <p><mat-icon>location_on</mat-icon> {{ clinicLocation }}</p>
+            <p><mat-icon>access_time</mat-icon> {{ workingHours }}</p>
+          </div>
+          <div class="actions">
+            <button mat-raised-button color="success" routerLink="/doctors">
+              <mat-icon>person_search</mat-icon>
+              Find a Doctor
+            </button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="Images/trucare.png" alt="TruCare Clinics" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="card-container">
+        <mat-card *ngFor="let service of services">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>{{ service.icon }}</mat-icon>
+            <mat-card-title>{{ service.name }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ service.description }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Patients Say</h2>
+      <div class="testimonial-carousel">
+        <div class="carousel-track" [style.transform]="'translateX(-' + (currentTestimonialIndex * 100) + '%)'">
+          <div *ngFor="let testimonial of testimonials; let i = index" 
+               class="testimonial-slide"
+               [class.active]="i === currentTestimonialIndex">
+            <mat-card class="testimonial-card">
+              <mat-card-content>
+                <div class="rating">
+                  <mat-icon *ngFor="let star of [1,2,3,4,5]" class="star">star</mat-icon>
+                </div>
+                <p class="review-text">"{{ testimonial.review }}"</p>
+                <div class="reviewer">
+                  <mat-icon>person</mat-icon>
+                  <span class="reviewer-name">{{ testimonial.name }}</span>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+        <div class="carousel-indicators">
+          <span *ngFor="let testimonial of testimonials; let i = index" 
+                class="indicator"
+                [class.active]="i === currentTestimonialIndex"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="container text-center">
+      <h2 class="section-title">Visit Our Clinic</h2>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4419662928754!2d78.3954966!3d17.5172103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb8ffe010c473b%3A0x3a525477aaf0e4a7!2sTruCare%20Clinics!5e0!3m2!1sen!2sin!4v1713024000000!5m2!1sen!2sin" 
+          width="100%" 
+          height="450" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container text-center">
+      <h2>Ready to Book an Appointment?</h2>
+      <p>Register now and schedule your consultation with our expert doctors</p>
+      <button mat-raised-button color="success" routerLink="/register">
+        Get Started
+      </button>
+    </div>
+  </section>
+</div>
